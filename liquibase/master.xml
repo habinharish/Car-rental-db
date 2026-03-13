@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+
+    <!-- 1. Create tables first -->
+    <include file="liquibase/create-tables.xml"/>
+
+    <!-- 2. Insert initial data -->
+    <include file="liquibase/insert-data.xml"/>
+
+    <!-- 3. Add indexes -->
+    <include file="liquibase/add-indexes.xml"/>
+
+    <!-- 4. Add materialized views -->
+    <include file="liquibase/add-materialized-view.xml"/>
+
+ <!-- 5. Add roles -->
+<include file="liquibase/add-roles.xml"/>
+
+</databaseChangeLog>

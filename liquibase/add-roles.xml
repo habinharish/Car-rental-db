@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+
+    <!-- 1. Create read-only role -->
+    <changeSet id="role-001-create-read-only" author="team" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <sqlCheck expectedResult="0">
+                    SELECT COUNT(*) FROM pg_roles WHERE rolname='read_only_user';
+                </sqlCheck>
+            </not>
+        </preConditions>
+        <sql>
+            CREATE ROLE read_only_user NOINHERIT LOGIN PASSWORD 'Str0ng!Pass#2026';
+        </sql>
+    </changeSet>
+
+    <!-- 2. Grant privileges to read-only role -->
+    <changeSet id="role-003-grant-read-only" author="team" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM pg_roles WHERE rolname='read_only_user';
+            </sqlCheck>
+        </preConditions>
+        <sql>
+            -- Grant SELECT privileges to the read-only user
+            GRANT SELECT ON ALL TABLES IN SCHEMA public TO read_only_user;
+
+            -- Ensure that SELECT privileges are granted for any new tables in the future
+            ALTER DEFAULT PRIVILEGES IN SCHEMA public
+            GRANT SELECT ON TABLES TO read_only_user;
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

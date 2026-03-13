@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+
+    <!-- Locations Table -->
+<changeSet id="ct-001-create-locations-table" author="team">
+        <createTable tableName="locations">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Vehicles Table -->
+<changeSet id="ct-002-create-vehicles-table" author="team">
+    <createTable tableName="vehicles">
+        <column name="id" type="BIGINT" autoIncrement="true">
+            <constraints primaryKey="true"/>
+        </column>
+        <column name="type" type="VARCHAR(50)"/>
+        <column name="daily_price" type="DECIMAL(10,2)"/>
+        <column name="location_id" type="BIGINT"/>
+    </createTable>
+</changeSet>
+
+    <!-- Customers Table -->
+    <changeSet id="ct-003-create-customers-table" author="team">
+        <createTable tableName="customers">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(100)" />
+            <column name="email" type="VARCHAR(150)" />
+        </createTable>
+    </changeSet>
+
+    <!-- Reservations Table -->
+    <changeSet id="ct-004-create-reservations-table" author="team">
+        <createTable tableName="reservations">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="customer_id" type="BIGINT"/>
+            <column name="vehicle_id" type="BIGINT"/>
+            <column name="start_date" type="DATE"/>
+            <column name="end_date" type="DATE"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Payments Table -->
+    <changeSet id="ct-005-create-payments-table" author="team">
+        <createTable tableName="payments">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="reservation_id" type="BIGINT"/>
+            <column name="amount" type="DECIMAL(10,2)"/>
+            <column name="payment_date" type="DATE"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Reviews Table -->
+    <changeSet id="ct-006-create-reviews-table" author="team">
+        <createTable tableName="reviews">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="customer_id" type="BIGINT"/>
+            <column name="vehicle_id" type="BIGINT"/>
+            <column name="rating" type="INT"/>
+            <column name="comment" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Cars Child Table -->
+    <changeSet id="ct-007-create-cars-child-table" author="team">
+        <createTable tableName="cars_child">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="vehicle_id" type="BIGINT"/>
+            <column name="trunk_size" type="DECIMAL(10,2)"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Trucks Child Table -->
+    <changeSet id="ct-008-create-trucks-child-table" author="team">
+        <createTable tableName="trucks_child">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="vehicle_id" type="BIGINT"/>
+            <column name="payload_capacity" type="DECIMAL(10,2)"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+
+    <!-- Insert Locations -->
+<changeSet id="id-001-insert-locations" author="team">
+        <insert tableName="locations">
+            <column name="name" value="Downtown"/>
+            <column name="name" value="Airport"/>
+        </insert>
+    </changeSet>
+
+    <!-- Insert Vehicles
+    <changeSet id="id-002-insert-vehicles" author="team">
+        <insert tableName="vehicles">
+            <column name="type" value="Car"/>
+            <column name="daily_price" valueNumeric="50.00"/>
+        </insert>
+        <insert tableName="vehicles">
+            <column name="type" value="Truck"/>
+            <column name="daily_price" valueNumeric="80.00"/>
+        </insert>
+    </changeSet> -->
+
+   <!-- Insert Vehicles -->
+    <changeSet id="id-004-insert-vehicles" author="team">
+    <insert tableName="vehicles">
+        <column name="type" value="Car"/>
+        <column name="daily_price" valueNumeric="50.00"/>
+        <column name="location_id" value="1"/>
+    </insert>
+    <insert tableName="vehicles">
+        <column name="type" value="Truck"/>
+        <column name="daily_price" valueNumeric="80.00"/>
+        <column name="location_id" value="2"/>
+    </insert>
+    <!-- Add more rows for other types of vehicles -->
+</changeSet>
+
+    <!-- Insert Customers -->
+    <changeSet id="id-003-insert-customers" author="team">
+        <insert tableName="customers">
+            <column name="name" value="John Doe"/>
+            <column name="email" value="john@example.com"/>
+        </insert>
+        <insert tableName="customers">
+            <column name="name" value="Jane Smith"/>
+            <column name="email" value="jane@example.com"/>
+        </insert>
+    </changeSet>
+
+<!-- Add location_id column to vehicles -->
+<changeSet id="ct-009-add-location-id" author="team" runOnChange="true">
+    <preConditions onFail="MARK_RAN">
+        <not>
+            <columnExists tableName="vehicles" columnName="location_id"/>
+        </not>
+    </preConditions>
+    <addColumn tableName="vehicles">
+        <column name="location_id" type="BIGINT"/>
+    </addColumn>
+</changeSet>
+
+</databaseChangeLog>

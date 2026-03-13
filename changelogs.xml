@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
+
+    <!-- Run main migrations -->
+    <include file="liquibase/master.xml"/>
+
+    <!-- Part 3 performance testing -->
+    <changeSet id="create-indexes-views-part3" author="bo">
+        <sqlFile path="sql/create_indexes_view.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="insert-bad-queries-part3" author="bo">
+        <sqlFile path="sql/bad_queries.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="insert-optimized-queries-part3" author="bo">
+        <sqlFile path="sql/optimized_queries.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+</databaseChangeLog>

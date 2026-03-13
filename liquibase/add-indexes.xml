@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+
+    <!-- Index on reservations start_date -->
+    <changeSet id="ai-001-idx-reservations-start-date" author="team">
+        <createIndex indexName="idx_reservations_start_date" tableName="reservations">
+            <column name="start_date"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Index on vehicles daily_price -->
+    <changeSet id="ai-002-idx-vehicles-daily-price" author="team">
+        <createIndex indexName="idx_vehicles_daily_price" tableName="vehicles">
+            <column name="daily_price"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Index on customers email -->
+    <changeSet id="ai-003-idx-customers-email-lower" author="team">
+        <createIndex indexName="idx_customers_email_lower" tableName="customers">
+            <column name="email"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Index on payments payment_date -->
+    <changeSet id="ai-004-idx-payments-payment-date" author="team">
+        <createIndex indexName="idx_payments_payment_date" tableName="payments">
+            <column name="payment_date"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+
+    <!-- Materialized view: total revenue per vehicle -->
+ <changeSet id="mv-001-total-revenue-per-vehicle" author="team">
+    <createView viewName="mv_total_revenue_per_vehicle" replaceIfExists="true">
+        SELECT r.vehicle_id, SUM(p.amount) AS total_revenue
+        FROM payments p
+        JOIN reservations r ON p.reservation_id = r.id
+        GROUP BY r.vehicle_id;
+    </createView>
+</changeSet>
+
+    <!-- Materialized view: reservations per customer -->
+    <changeSet id="mv-002-reservations-per-customer" author="team">
+        <createView viewName="mv_reservations_per_customer" replaceIfExists="true">
+            SELECT customer_id, COUNT(*) AS reservation_count
+            FROM reservations
+            GROUP BY customer_id;
+        </createView>
+    </changeSet>
+
+    <!-- Materialized view: vehicul per location -->
+<changeSet id="mv-003-vehicle-count-per-location" author="team">
+    <createView viewName="mv_vehicle_count_per_location" replaceIfExists="true">
+        SELECT location_id, COUNT(id) AS vehicle_count
+        FROM vehicles
+        GROUP BY location_id;
+    </createView>
+</changeSet>
+</databaseChangeLog>
